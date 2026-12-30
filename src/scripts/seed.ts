@@ -31,6 +31,8 @@ type SeedPage = {
   title: string
   excerpt: string
   markdown?: string
+  /** Kuerzere Beschriftung fuer die Navigation, falls der Titel zu lang ist. */
+  navLabel?: string
 }
 
 const navPages: SeedPage[] = [
@@ -114,9 +116,11 @@ ${mdLines([operator.name, 'Anschrift wie oben'])}`,
   },
   {
     slug: 'datenschutz',
-    title: 'Datenschutz',
-    excerpt: 'Wie wir mit deinen Daten umgehen.',
-    markdown: `## Verantwortlicher
+    title: 'Datenschutzerklärung',
+    navLabel: 'Datenschutz',
+    excerpt:
+      'Datenschutzerklärung von Palmenliebe: welche Daten wir verarbeiten, zu welchem Zweck und welche Rechte Sie haben.',
+    markdown: `## 1. Verantwortlicher
 
 Verantwortlich für die Datenverarbeitung auf dieser Website ist:
 
@@ -124,19 +128,97 @@ ${operatorAddress}
 
 E-Mail: ${contact.email}
 
-## Hosting und Server-Logfiles
+## 2. Allgemeine Hinweise
 
-Beim Aufruf dieser Website erhebt der Hosting-Anbieter automatisch Informationen, die der Browser übermittelt. Dazu gehören IP-Adresse, Datum und Uhrzeit des Zugriffs sowie die aufgerufene Seite. Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einem sicheren und stabilen Betrieb nach Art. 6 Abs. 1 lit. f DSGVO.
+Der Schutz Ihrer persönlichen Daten ist uns wichtig. Wir behandeln Ihre personenbezogenen Daten vertraulich und verarbeiten sie ausschließlich im Rahmen der geltenden datenschutzrechtlichen Vorschriften, insbesondere der Datenschutz-Grundverordnung (DSGVO).
 
-## Cookies
+Diese Datenschutzerklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden, zu welchen Zwecken dies geschieht und welche Rechte Ihnen zustehen.
 
-Diese Website setzt nur technisch notwendige Cookies ein. Eine Einwilligung ist dafür nicht erforderlich.
+## 3. Aufruf der Website
 
-## Deine Rechte
+Beim Aufruf unserer Website werden technisch erforderliche Daten durch den Webserver verarbeitet. Hierzu können insbesondere gehören:
 
-Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Wende dich dafür an die oben genannte Adresse.
+- IP-Adresse
+- Datum und Uhrzeit des Zugriffs
+- aufgerufene Seiten
+- Referrer-URL
+- verwendeter Browser
+- verwendetes Betriebssystem
+- technische Zugriffsdaten
 
-> Hinweis: Diese Erklärung muss vor dem Livegang an die tatsächlich eingesetzten Dienste angepasst und rechtlich geprüft werden.`,
+Die Verarbeitung erfolgt, soweit erforderlich, zur Bereitstellung und technischen Sicherheit der Website.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Website.
+
+## 4. Kontaktaufnahme
+
+Wenn Sie uns per E-Mail oder telefonisch kontaktieren, werden die von Ihnen übermittelten Angaben zur Bearbeitung Ihrer Anfrage verarbeitet. Hierzu können insbesondere gehören:
+
+- Name
+- E-Mail-Adresse
+- Nachricht
+- weitere freiwillig übermittelte Angaben
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage mit einem Vertragsverhältnis oder vorvertraglichen Maßnahmen zusammenhängt, beziehungsweise Art. 6 Abs. 1 lit. f DSGVO bei sonstigen Anfragen.
+
+Die Daten werden gelöscht, sobald sie für den jeweiligen Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+
+## 5. Affiliate-Links
+
+Diese Website kann Affiliate-Links zu externen Anbietern enthalten, etwa zu Pflanzenversendern oder Gartenbedarf.
+
+Wenn Sie auf einen Affiliate-Link klicken, kann der jeweilige Anbieter beziehungsweise das verwendete Affiliate-Netzwerk erkennen, dass Sie von unserer Website zu diesem Anbieter weitergeleitet wurden. Hierzu können insbesondere Informationen über den Zeitpunkt des Klicks, die Herkunft der Weiterleitung und eine Zuordnung des Klicks zu unserer Website verarbeitet werden.
+
+Die Verarbeitung richtet sich nach den Datenschutzbestimmungen des jeweiligen Anbieters beziehungsweise Affiliate-Netzwerks. Soweit für die Verwendung von Affiliate-Tracking eine Einwilligung erforderlich ist, erfolgt die Verarbeitung erst nach Ihrer Einwilligung.
+
+## 6. Hosting
+
+Diese Website wird bei einem externen Hosting-Anbieter betrieben. Dabei können technisch erforderliche Daten verarbeitet werden, insbesondere IP-Adressen, Zugriffszeiten und technische Informationen über das verwendete Endgerät. Der Hosting-Anbieter verarbeitet diese Daten nur, soweit dies zur Bereitstellung und Sicherheit der Website erforderlich ist.
+
+**Hosting-Anbieter:**
+Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung unserer Website. Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung. Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework, unter dem Vercel zertifiziert ist, sowie ergänzend auf Grundlage von Standardvertragsklauseln.
+
+## 7. Datenbank
+
+Die Inhalte dieser Website werden in einer MongoDB-Datenbank gespeichert. Dort liegen ausschließlich redaktionelle Inhalte sowie die Zugangsdaten der Redaktion. Personenbezogene Daten von Besucherinnen und Besuchern werden dort nicht gespeichert.
+
+## 8. Cookies und ähnliche Technologien
+
+Unsere Website kann Cookies und vergleichbare Technologien verwenden. Technisch notwendige Cookies werden eingesetzt, soweit sie für den Betrieb der Website erforderlich sind. Dazu zählt insbesondere das Sitzungs-Cookie des Redaktionsbereichs, das nur nach einer Anmeldung gesetzt wird.
+
+Nicht notwendige Cookies, beispielsweise für Analyse-, Marketing- oder Trackingzwecke, werden nur eingesetzt, soweit hierfür eine entsprechende Rechtsgrundlage besteht und – sofern erforderlich – eine Einwilligung vorliegt.
+
+## 9. Analyse- und Trackingdienste
+
+Sofern auf dieser Website Analyse- oder Trackingdienste eingesetzt werden, werden diese hier konkret genannt und beschrieben.
+
+**Aktuell eingesetzte Dienste:** keine
+
+## 10. Externe Links
+
+Unsere Website enthält Links zu externen Websites. Für die Inhalte und Datenverarbeitungen auf diesen externen Websites sind ausschließlich deren jeweilige Betreiber verantwortlich. Beim Aufruf einer externen Website gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+
+## 11. Ihre Rechte
+
+Sie haben nach Maßgabe der gesetzlichen Vorschriften insbesondere folgende Rechte:
+
+- Recht auf Auskunft über Ihre personenbezogenen Daten
+- Recht auf Berichtigung unrichtiger Daten
+- Recht auf Löschung
+- Recht auf Einschränkung der Verarbeitung
+- Recht auf Datenübertragbarkeit
+- Recht auf Widerspruch gegen bestimmte Verarbeitungen
+- Recht auf Widerruf einer erteilten Einwilligung
+
+Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.
+
+## 12. Aktualität dieser Datenschutzerklärung
+
+Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich die technischen Funktionen, eingesetzten Dienste oder gesetzlichen Anforderungen ändern.
+
+Stand: Dezember 2026`,
   },
   {
     slug: 'ueber-uns',
@@ -193,13 +275,13 @@ const toLink = (label: string, id: number | string) => ({
 const navItems = []
 for (const page of navPages) {
   const doc = await upsertPage(page)
-  navItems.push(toLink(page.title, doc.id))
+  navItems.push(toLink(page.navLabel ?? page.title, doc.id))
 }
 
 const legalLinks = []
 for (const page of legalPages) {
   const doc = await upsertPage(page)
-  legalLinks.push(toLink(page.title, doc.id))
+  legalLinks.push(toLink(page.navLabel ?? page.title, doc.id))
 }
 
 await payload.updateGlobal({
