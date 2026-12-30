@@ -25,6 +25,9 @@ async function getPage(slug: string) {
   return result.docs[0] ?? null
 }
 
+/** Inhalte kommen aus Payload, deshalb die Seite regelmaessig neu erzeugen. */
+export const revalidate = 60
+
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug } = await params
   const page = await getPage(slug)

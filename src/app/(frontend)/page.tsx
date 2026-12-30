@@ -6,6 +6,9 @@ import { Hero } from '@/components/Hero'
 import config from '@/payload.config'
 import './styles.css'
 
+/** Inhalte kommen aus Payload, deshalb die Seite regelmaessig neu erzeugen. */
+export const revalidate = 60
+
 export default async function HomePage() {
   const payload = await getPayload({ config: await config })
   const home = await payload.findGlobal({ slug: 'home', locale: 'de' })
