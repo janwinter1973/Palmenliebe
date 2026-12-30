@@ -1,4 +1,7 @@
 import React from 'react'
+
+import { Footer } from '@/components/Footer'
+import { Header } from '@/components/Header'
 import './styles.css'
 
 export const metadata = {
@@ -11,8 +14,10 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="de">
-      <body className="min-h-screen bg-palm-50 font-sans text-palm-900 antialiased">
-        <main>{children}</main>
+      <body className="bg-palm-50 text-palm-900 flex min-h-screen flex-col font-sans antialiased">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   )

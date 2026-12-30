@@ -12,7 +12,7 @@ export default async function HomePage() {
   const { user } = await payload.auth({ headers })
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-8 px-6 py-16 text-center">
+    <div className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-8 px-6 py-24 text-center">
       <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
         {user && 'email' in user ? `Willkommen zurück, ${user.email}` : 'Palmenliebe'}
       </h1>

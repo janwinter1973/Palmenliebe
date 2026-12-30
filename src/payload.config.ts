@@ -8,6 +8,8 @@ import { fileURLToPath } from 'url'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Header } from './globals/Header'
+import { Footer } from './globals/Footer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -27,6 +29,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media],
+  globals: [Header, Footer],
   cors: [serverURL],
   csrf: [serverURL],
   editor: lexicalEditor(),
