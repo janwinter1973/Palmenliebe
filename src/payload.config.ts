@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 
@@ -28,7 +29,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Pages],
   globals: [Header, Footer],
   cors: [serverURL],
   csrf: [serverURL],
@@ -51,6 +52,15 @@ export default buildConfig({
   plugins: [
     mcpPlugin({
       collections: {
+        pages: {
+          description: 'Inhaltsseiten der Palmenliebe-Website.',
+          enabled: {
+            create: true,
+            delete: false,
+            find: true,
+            update: true,
+          },
+        },
         media: {
           description: 'Bilder und Dateien der Palmenliebe-Website.',
           enabled: {

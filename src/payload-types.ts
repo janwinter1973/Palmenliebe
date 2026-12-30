@@ -70,6 +70,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    pages: Page;
     'payload-mcp-api-keys': PayloadMcpApiKey;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -190,6 +192,44 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: string;
+  title: string;
+  /**
+   * Teil der URL, z. B. "palmen" für /palmen
+   */
+  slug: string;
+  /**
+   * Einleitungstext unter der Überschrift.
+   */
+  excerpt?: string | null;
+  heroImage?: (string | null) | Media;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * API keys control which collections, resources, tools, and prompts MCP clients can access
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -209,6 +249,20 @@ export interface PayloadMcpApiKey {
    * The purpose of the API key.
    */
   description?: string | null;
+  pages?: {
+    /**
+     * Allow clients to find pages.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create pages.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update pages.
+     */
+    update?: boolean | null;
+  };
   media?: {
     /**
      * Allow clients to find media.
@@ -262,6 +316,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: string | Page;
       } | null)
     | ({
         relationTo: 'payload-mcp-api-keys';
@@ -362,12 +420,38 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  heroImage?: T;
+  content?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-mcp-api-keys_select".
  */
 export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
   user?: T;
   label?: T;
   description?: T;
+  pages?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+      };
   media?:
     | T
     | {
@@ -435,12 +519,9 @@ export interface Header {
         link: {
           label: string;
           type?: ('internal' | 'custom') | null;
+          reference?: (string | null) | Page;
           /**
-           * Pfad innerhalb der Website, z. B. /pflege-tipps
-           */
-          path?: string | null;
-          /**
-           * Vollstaendige URL inklusive https://
+           * Vollständige URL inklusive https://
            */
           url?: string | null;
           newTab?: boolean | null;
@@ -456,12 +537,9 @@ export interface Header {
         link: {
           label: string;
           type?: ('internal' | 'custom') | null;
+          reference?: (string | null) | Page;
           /**
-           * Pfad innerhalb der Website, z. B. /pflege-tipps
-           */
-          path?: string | null;
-          /**
-           * Vollstaendige URL inklusive https://
+           * Vollständige URL inklusive https://
            */
           url?: string | null;
           newTab?: boolean | null;
@@ -486,12 +564,9 @@ export interface Footer {
               link: {
                 label: string;
                 type?: ('internal' | 'custom') | null;
+                reference?: (string | null) | Page;
                 /**
-                 * Pfad innerhalb der Website, z. B. /pflege-tipps
-                 */
-                path?: string | null;
-                /**
-                 * Vollstaendige URL inklusive https://
+                 * Vollständige URL inklusive https://
                  */
                 url?: string | null;
                 newTab?: boolean | null;
@@ -528,7 +603,7 @@ export interface HeaderSelect<T extends boolean = true> {
           | {
               label?: T;
               type?: T;
-              path?: T;
+              reference?: T;
               url?: T;
               newTab?: T;
             };
@@ -542,7 +617,7 @@ export interface HeaderSelect<T extends boolean = true> {
           | {
               label?: T;
               type?: T;
-              path?: T;
+              reference?: T;
               url?: T;
               newTab?: T;
             };
@@ -569,7 +644,7 @@ export interface FooterSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     type?: T;
-                    path?: T;
+                    reference?: T;
                     url?: T;
                     newTab?: T;
                   };

@@ -1,12 +1,11 @@
-import type { Field, TextFieldSingleValidation } from 'payload'
+import type { Field, RelationshipFieldSingleValidation, TextFieldSingleValidation } from 'payload'
 
-const validatePath: TextFieldSingleValidation = (value, { siblingData }) => {
+const validateReference: RelationshipFieldSingleValidation = (value, { siblingData }) => {
   const type = (siblingData as { type?: string })?.type
 
   if (type === 'custom') return true
-  if (!value) return 'Bitte einen Pfad angeben.'
 
-  return value.startsWith('/') || 'Der Pfad muss mit / beginnen.'
+  return Boolean(value) || 'Bitte eine Seite auswählen.'
 }
 
 const validateUrl: TextFieldSingleValidation = (value, { siblingData }) => {
@@ -38,28 +37,28 @@ export const linkField = (overrides: { name?: string } = {}): Field => ({
       admin: { layout: 'horizontal' },
     },
     {
-      name: 'path',
-      type: 'text',
-      defaultValue: '/',
+      name: 'reference',
+      type: 'relationship',
+      label: 'Seite',
+      relationTo: 'pages',
       admin: {
         condition: (_, siblingData) => siblingData?.type !== 'custom',
-        description: 'Pfad innerhalb der Website, z. B. /pflege-tipps',
       },
-      validate: validatePath,
+      validate: validateReference,
     },
     {
       name: 'url',
       type: 'text',
       admin: {
         condition: (_, siblingData) => siblingData?.type === 'custom',
-        description: 'Vollstaendige URL inklusive https://',
+        description: 'Vollständige URL inklusive https://',
       },
       validate: validateUrl,
     },
     {
       name: 'newTab',
       type: 'checkbox',
-      label: 'In neuem Tab oeffnen',
+      label: 'In neuem Tab öffnen',
     },
   ],
 })

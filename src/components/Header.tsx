@@ -7,11 +7,11 @@ import { HeaderNav } from './HeaderNav'
 import type { LinkData } from './Link'
 
 const fallbackNavItems: LinkData[] = [
-  { label: 'Palmen', path: '/palmen', type: 'internal' },
-  { label: 'Exotische Pflanzen', path: '/exotische-pflanzen', type: 'internal' },
-  { label: 'Pflege & Überwinterung', path: '/pflege-ueberwinterung', type: 'internal' },
-  { label: 'Ratgeber', path: '/ratgeber', type: 'internal' },
-  { label: 'Lexikon', path: '/lexikon', type: 'internal' },
+  { label: 'Palmen', href: '/palmen' },
+  { label: 'Exotische Pflanzen', href: '/exotische-pflanzen' },
+  { label: 'Pflege & Überwinterung', href: '/pflege-ueberwinterung' },
+  { label: 'Ratgeber', href: '/ratgeber' },
+  { label: 'Lexikon', href: '/lexikon' },
 ]
 
 export async function Header() {
