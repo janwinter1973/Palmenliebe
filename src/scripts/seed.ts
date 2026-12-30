@@ -1,7 +1,11 @@
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
+import path from 'path'
 import { getPayload } from 'payload'
+import { fileURLToPath } from 'url'
 
 import config from '../payload.config'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /** Betreiberdaten, identisch zum Projekt Baupfad. */
 const operator = {
@@ -272,9 +276,36 @@ const toLink = (label: string, id: number | string) => ({
   link: { label, newTab: false, reference: String(id), type: 'internal' as const },
 })
 
+/** Bild einmalig in die Media-Collection laden; vorhandene Datei wird wiederverwendet. */
+async function upsertMedia({
+  alt,
+  filePath,
+  filename,
+}: {
+  alt: string
+  filePath: string
+  filename: string
+}) {
+  const existing = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: filename } },
+    limit: 1,
+  })
+
+  if (existing.docs[0]) return existing.docs[0]
+
+  return payload.create({
+    collection: 'media',
+    data: { alt },
+    filePath,
+  })
+}
+
 const navItems = []
+const pagesBySlug = new Map<string, string>()
 for (const page of navPages) {
   const doc = await upsertPage(page)
+  pagesBySlug.set(page.slug, String(doc.id))
   navItems.push(toLink(page.navLabel ?? page.title, doc.id))
 }
 
@@ -300,8 +331,36 @@ await payload.updateGlobal({
   locale: 'de',
 })
 
+const heroImage = await upsertMedia({
+  alt: 'Bananenstauden mit großen Blättern vor tiefblauem Himmel',
+  filePath: path.resolve(dirname, '../../seed-assets/hero-bananen.jpg'),
+  filename: 'hero-bananen.jpg',
+})
+
+await payload.updateGlobal({
+  slug: 'home',
+  data: {
+    hero: {
+      ctas: [
+        toLink('Palmen entdecken', pagesBySlug.get('palmen')!),
+        toLink('Pflege & Überwinterung', pagesBySlug.get('pflege-ueberwinterung')!),
+      ],
+      eyebrow: 'Mediterran gärtnern',
+      headline: 'Exoten, die bei uns durch den Winter kommen',
+      image: String(heroImage.id),
+      subline:
+        'Palmen, Bananen und andere Exoten im mitteleuropäischen Garten – mit Sortenempfehlungen, Pflanzanleitungen und erprobtem Winterschutz.',
+    },
+    topics: {
+      headline: 'Womit möchtest du starten?',
+      items: navPages.map((page) => ({ page: pagesBySlug.get(page.slug)! })),
+    },
+  },
+  locale: 'de',
+})
+
 payload.logger.info(
-  `${navPages.length + legalPages.length} Seiten angelegt, Header und Footer verknüpft.`,
+  `${navPages.length + legalPages.length} Seiten angelegt, Startseite, Header und Footer verknüpft.`,
 )
 
 process.exit(0)

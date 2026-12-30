@@ -10,6 +10,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Header } from './globals/Header'
+import { Home } from './globals/Home'
 import { Footer } from './globals/Footer'
 
 const filename = fileURLToPath(import.meta.url)
@@ -43,7 +44,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Pages],
-  globals: [Header, Footer],
+  globals: [Home, Header, Footer],
   cors: origins,
   csrf: origins,
   editor: lexicalEditor(),

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import Image from 'next/image'
+
+import { mediaSrc } from '@/utilities/mediaSrc'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import React from 'react'
@@ -42,6 +44,7 @@ export default async function Page({ params }: Args) {
   if (!page) notFound()
 
   const heroImage = typeof page.heroImage === 'object' ? page.heroImage : null
+  const heroSrc = mediaSrc(heroImage?.url)
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-16 lg:px-8">
@@ -51,13 +54,13 @@ export default async function Page({ params }: Args) {
         <p className="text-palm-700 mt-5 text-lg leading-relaxed">{page.excerpt}</p>
       ) : null}
 
-      {heroImage?.url ? (
+      {heroImage && heroSrc ? (
         <Image
           alt={heroImage.alt ?? ''}
           className="mt-10 h-auto w-full rounded-2xl object-cover"
           height={heroImage.height ?? 900}
           sizes="(max-width: 768px) 100vw, 768px"
-          src={heroImage.url}
+          src={heroSrc}
           width={heroImage.width ?? 1200}
         />
       ) : null}
