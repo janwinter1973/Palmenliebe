@@ -3,52 +3,73 @@ import React from 'react'
 
 import config from '@/payload.config'
 import { CmsLink } from './Link'
+import { LogoMark } from './Logo'
 
 export async function Footer() {
   const payload = await getPayload({ config: await config })
   const footer = await payload.findGlobal({ slug: 'footer', locale: 'de' })
 
+  const year = new Date().getFullYear()
+  const { contact } = footer
+
   return (
-    <footer className="border-palm-100 mt-16 border-t bg-white">
-      <div className="mx-auto grid max-w-5xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {footer.columns?.map((column, index) => (
-          <div key={index}>
-            <h2 className="mb-3 text-sm font-semibold tracking-wide uppercase">
-              {column.title}
-            </h2>
-            <ul className="space-y-2">
-              {column.links?.map((item, linkIndex) => (
-                <li key={linkIndex}>
-                  <CmsLink
-                    className="text-palm-700 hover:text-palm-900 text-sm transition"
-                    link={item.link}
-                  />
+    <footer className="bg-palm-900 mt-20 text-white/70">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <LogoMark className="h-9 w-9 shrink-0" variant="light" />
+            <span className="text-lg font-semibold text-white">Palmenliebe</span>
+          </div>
+          {footer.tagline ? (
+            <p className="mt-3 max-w-xs text-sm leading-relaxed">{footer.tagline}</p>
+          ) : null}
+        </div>
+
+        <div className="text-sm">
+          <h2 className="font-semibold text-white">Kontakt</h2>
+          {contact?.email ? (
+            <p className="mt-2">
+              <a className="hover:text-white" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
+            </p>
+          ) : null}
+          {contact?.phone ? (
+            <p className="mt-1">
+              <a className="hover:text-white" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
+                {contact.phone}
+              </a>
+            </p>
+          ) : null}
+          {footer.socialLinks?.length ? (
+            <ul className="mt-4 flex flex-wrap gap-4">
+              {footer.socialLinks.map((social, index) => (
+                <li key={index}>
+                  <a
+                    className="hover:text-white"
+                    href={social.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {social.platform}
+                  </a>
                 </li>
               ))}
             </ul>
-          </div>
-        ))}
+          ) : null}
+        </div>
+
+        {footer.legalLinks?.length ? (
+          <nav aria-label="Rechtliches" className="flex flex-col items-start gap-2 text-sm">
+            <h2 className="font-semibold text-white">Rechtliches</h2>
+            {footer.legalLinks.map((item, index) => (
+              <CmsLink className="hover:text-white" key={index} link={item.link} />
+            ))}
+          </nav>
+        ) : null}
       </div>
 
-      <div className="border-palm-100 border-t">
-        <div className="text-palm-700 mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm">
-          <p>{footer.copyright}</p>
-          <ul className="flex gap-4">
-            {footer.socialLinks?.map((social, index) => (
-              <li key={index}>
-                <a
-                  className="hover:text-palm-900 transition"
-                  href={social.url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {social.platform}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <p className="border-t border-white/10 py-5 text-center text-xs">© {year} Palmenliebe</p>
     </footer>
   )
 }

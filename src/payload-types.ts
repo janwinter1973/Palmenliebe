@@ -556,24 +556,26 @@ export interface Header {
  */
 export interface Footer {
   id: string;
-  columns?:
+  /**
+   * Kurzer Satz unter dem Markennamen.
+   */
+  tagline?: string | null;
+  contact?: {
+    email?: string | null;
+    phone?: string | null;
+  };
+  legalLinks?:
     | {
-        title: string;
-        links?:
-          | {
-              link: {
-                label: string;
-                type?: ('internal' | 'custom') | null;
-                reference?: (string | null) | Page;
-                /**
-                 * Vollständige URL inklusive https://
-                 */
-                url?: string | null;
-                newTab?: boolean | null;
-              };
-              id?: string | null;
-            }[]
-          | null;
+        link: {
+          label: string;
+          type?: ('internal' | 'custom') | null;
+          reference?: (string | null) | Page;
+          /**
+           * Vollständige URL inklusive https://
+           */
+          url?: string | null;
+          newTab?: boolean | null;
+        };
         id?: string | null;
       }[]
     | null;
@@ -584,7 +586,6 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
-  copyright?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -632,23 +633,24 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  columns?:
+  tagline?: T;
+  contact?:
     | T
     | {
-        title?: T;
-        links?:
+        email?: T;
+        phone?: T;
+      };
+  legalLinks?:
+    | T
+    | {
+        link?:
           | T
           | {
-              link?:
-                | T
-                | {
-                    label?: T;
-                    type?: T;
-                    reference?: T;
-                    url?: T;
-                    newTab?: T;
-                  };
-              id?: T;
+              label?: T;
+              type?: T;
+              reference?: T;
+              url?: T;
+              newTab?: T;
             };
         id?: T;
       };
@@ -659,7 +661,6 @@ export interface FooterSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
-  copyright?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

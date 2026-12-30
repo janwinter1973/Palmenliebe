@@ -13,25 +13,37 @@ export const Footer: GlobalConfig = {
   },
   fields: [
     {
-      name: 'columns',
-      type: 'array',
-      label: 'Spalten',
-      maxRows: 4,
-      labels: { singular: 'Spalte', plural: 'Spalten' },
+      name: 'tagline',
+      type: 'textarea',
+      label: 'Slogan',
+      localized: true,
+      admin: {
+        description: 'Kurzer Satz unter dem Markennamen.',
+      },
+    },
+    {
+      name: 'contact',
+      type: 'group',
+      label: 'Kontakt',
       fields: [
         {
-          name: 'title',
-          type: 'text',
-          required: true,
-          localized: true,
+          name: 'email',
+          type: 'email',
+          label: 'E-Mail',
         },
         {
-          name: 'links',
-          type: 'array',
-          labels: { singular: 'Link', plural: 'Links' },
-          fields: [linkField()],
+          name: 'phone',
+          type: 'text',
+          label: 'Telefon',
         },
       ],
+    },
+    {
+      name: 'legalLinks',
+      type: 'array',
+      label: 'Rechtliches',
+      labels: { singular: 'Link', plural: 'Links' },
+      fields: [linkField()],
     },
     {
       name: 'socialLinks',
@@ -51,12 +63,6 @@ export const Footer: GlobalConfig = {
           required: true,
         },
       ],
-    },
-    {
-      name: 'copyright',
-      type: 'text',
-      localized: true,
-      defaultValue: '© Palmenliebe',
     },
   ],
 }
