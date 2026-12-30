@@ -3,6 +3,29 @@ import { getPayload } from 'payload'
 
 import config from '../payload.config'
 
+/** Betreiberdaten, identisch zum Projekt Baupfad. */
+const operator = {
+  name: 'Jan Winter',
+  street: 'Backsmannstraße 3',
+  city: '15344 Strausberg',
+  country: 'Deutschland',
+}
+
+const contact = {
+  email: 'info@palmenliebe.de',
+  phone: '0173 922 31 55',
+}
+
+/** Markdown-Zeilen mit hartem Umbruch verbinden. */
+const mdLines = (lines: string[]) => lines.join('  \n')
+
+const operatorAddress = mdLines([
+  operator.name,
+  operator.street,
+  operator.city,
+  operator.country,
+])
+
 type SeedPage = {
   slug: string
   title: string
@@ -45,54 +68,61 @@ const legalPages: SeedPage[] = [
   {
     slug: 'kontakt',
     title: 'Kontakt',
-    excerpt: 'Fragen zu Palmen, Pflege oder Überwinterung? Schreib uns gern.',
+    excerpt: 'Fragen zu Palmen, Pflege oder Überwinterung? Wir freuen uns, von dir zu hören.',
     markdown: `## So erreichst du uns
 
-Wir freuen uns über Fragen, Hinweise und Fotos aus eurem Exotengarten.
+Du hast eine Frage zu einer Palme, zum Winterschutz oder zu einer Pflanze aus dem Lexikon? Oder eine Idee, wie Palmenliebe hilfreicher werden kann? Schreib uns oder ruf einfach an.
 
-- E-Mail: hallo@palmenliebe.de
-- Telefon: 030 1234567
+- E-Mail: ${contact.email}
+- Telefon: ${contact.phone}
 
 ## Antwortzeit
 
-In der Regel melden wir uns innerhalb von zwei Werktagen. In der Hauptsaison von April bis Juni kann es etwas länger dauern.`,
+In der Regel antworten wir innerhalb von ein bis zwei Werktagen. Sollten wir telefonisch gerade nicht erreichbar sein, rufen wir gerne zurück.
+
+Hinweise zum Umgang mit deinen Angaben findest du in der Datenschutzerklärung.`,
   },
   {
     slug: 'impressum',
     title: 'Impressum',
-    excerpt: 'Angaben gemäß § 5 DDG.',
+    excerpt: 'Impressum und Anbieterkennzeichnung von Palmenliebe.',
     markdown: `## Angaben gemäß § 5 DDG
 
-Palmenliebe
-Musterstraße 1
-12345 Musterstadt
+Verantwortlich für den Inhalt und den Betrieb dieser Website:
 
-## Kontakt
+${operatorAddress}
 
-- E-Mail: hallo@palmenliebe.de
-- Telefon: 030 1234567
+**Kontakt:** ${contact.email}
 
-## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+## Affiliate-Hinweis
 
-Max Mustermann, Anschrift wie oben.
+Diese Website kann Affiliate-Links enthalten. Wenn Sie über einen solchen Link zu einem Anbieter weitergeleitet werden und dort beispielsweise eine Pflanze kaufen, kann ich hierfür eine Provision erhalten. Für Sie entstehen dadurch grundsätzlich keine zusätzlichen Kosten.
 
-## Haftung für Inhalte
+## Haftungsausschluss
 
-Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.
+Die auf dieser Website bereitgestellten Informationen zu Pflanzen, Pflege und Überwinterung dienen ausschließlich der allgemeinen Information und Orientierung. Sie ersetzen keine individuelle fachliche Beratung.
+
+Für die Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Informationen wird – soweit gesetzlich zulässig – keine Gewähr übernommen. Pflanzen reagieren je nach Standort, Boden und Witterung unterschiedlich.
 
 ## Haftung für Links
 
 Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich.
 
-> Hinweis: Diese Angaben sind Platzhalter und müssen vor dem Livegang durch die echten Daten ersetzt und rechtlich geprüft werden.`,
+## Verantwortlich für redaktionelle Inhalte
+
+${mdLines([operator.name, 'Anschrift wie oben'])}`,
   },
   {
     slug: 'datenschutz',
     title: 'Datenschutz',
     excerpt: 'Wie wir mit deinen Daten umgehen.',
-    markdown: `## Verantwortliche Stelle
+    markdown: `## Verantwortlicher
 
-Palmenliebe, Musterstraße 1, 12345 Musterstadt, hallo@palmenliebe.de
+Verantwortlich für die Datenverarbeitung auf dieser Website ist:
+
+${operatorAddress}
+
+E-Mail: ${contact.email}
 
 ## Hosting und Server-Logfiles
 
@@ -106,7 +136,7 @@ Diese Website setzt nur technisch notwendige Cookies ein. Eine Einwilligung ist 
 
 Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Wende dich dafür an die oben genannte Adresse.
 
-> Hinweis: Diese Angaben sind Platzhalter und müssen vor dem Livegang an die tatsächliche Datenverarbeitung angepasst und rechtlich geprüft werden.`,
+> Hinweis: Diese Erklärung muss vor dem Livegang an die tatsächlich eingesetzten Dienste angepasst und rechtlich geprüft werden.`,
   },
   {
     slug: 'ueber-uns',
@@ -181,7 +211,7 @@ await payload.updateGlobal({
 await payload.updateGlobal({
   slug: 'footer',
   data: {
-    contact: { email: 'hallo@palmenliebe.de', phone: '030 1234567' },
+    contact,
     legalLinks,
     tagline: 'Palmen und exotische Pflanzen, die auch bei uns durch den Winter kommen.',
   },
