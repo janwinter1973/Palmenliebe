@@ -1,5 +1,6 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import sharp from 'sharp'
@@ -34,6 +35,12 @@ const devOrigins = [3000, 3001, 3002, 3003].flatMap((port) => [
 ])
 
 const origins = isDev ? [...new Set([serverURL, ...devOrigins])] : [serverURL]
+
+/**
+ * Auf Vercel ist das Dateisystem schreibgeschuetzt, Uploads muessen deshalb in den
+ * Blob-Store. Ohne Token (lokal) bleibt es beim Dateisystem unter /media.
+ */
+const blobToken = process.env.BLOB_READ_WRITE_TOKEN
 
 export default buildConfig({
   serverURL,
@@ -85,6 +92,11 @@ export default buildConfig({
           },
         },
       },
+    }),
+    vercelBlobStorage({
+      enabled: Boolean(blobToken),
+      collections: { media: true },
+      token: blobToken ?? '',
     }),
   ],
   sharp,
