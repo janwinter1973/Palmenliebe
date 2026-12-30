@@ -25,7 +25,7 @@ export async function Header() {
   const cta = header.cta?.[0]?.link
 
   return (
-    <header className="border-palm-100 bg-palm-50/90 sticky top-0 isolate z-50 border-b backdrop-blur">
+    <header className="border-palm-100 sticky top-0 isolate z-50 border-b bg-white/90 backdrop-blur">
       {/* Bildband: strahlt von links (transparent) nach rechts (voll sichtbar) durch */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-y-0 right-0 w-full [mask-image:linear-gradient(to_right,transparent_0%,transparent_18%,rgba(0,0,0,0.55)_48%,rgba(0,0,0,0.9)_75%,black_100%)] sm:w-[82%] lg:w-[62%]">
@@ -49,7 +49,7 @@ export async function Header() {
           />
         </div>
 
-        <div className="from-palm-50 via-palm-50/75 absolute inset-0 bg-gradient-to-r to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent" />
       </div>
 
       <HeaderNav cta={cta} navItems={navItems} />

@@ -14,7 +14,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="de">
-      <body className="bg-palm-50 text-palm-900 flex min-h-screen flex-col font-sans antialiased">
+      <body className="text-palm-900 flex min-h-screen flex-col bg-white font-sans antialiased">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
