@@ -567,6 +567,24 @@ export interface Header {
           url?: string | null;
           newTab?: boolean | null;
         };
+        /**
+         * Erscheinen als Aufklappmenü unter diesem Navigationspunkt.
+         */
+        subItems?:
+          | {
+              link: {
+                label: string;
+                type?: ('internal' | 'custom') | null;
+                reference?: (string | null) | Page;
+                /**
+                 * Vollständige URL inklusive https://
+                 */
+                url?: string | null;
+                newTab?: boolean | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -691,6 +709,20 @@ export interface HeaderSelect<T extends boolean = true> {
               url?: T;
               newTab?: T;
             };
+        subItems?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    label?: T;
+                    type?: T;
+                    reference?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+            };
         id?: T;
       };
   cta?:
@@ -757,6 +789,24 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClimateZonesBlock".
+ */
+export interface ClimateZonesBlock {
+  /**
+   * Optional. Bleibt das Feld leer, startet der Block direkt mit der Eingabe.
+   */
+  headline?: string | null;
+  intro?: string | null;
+  /**
+   * Blendet die Karten von Deutschland und Österreich samt Legende ein.
+   */
+  showMap?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'climateZones';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

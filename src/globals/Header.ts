@@ -29,7 +29,20 @@ export const Header: GlobalConfig = {
       label: 'Navigation',
       maxRows: 8,
       labels: { singular: 'Link', plural: 'Links' },
-      fields: [linkField()],
+      fields: [
+        linkField(),
+        {
+          name: 'subItems',
+          type: 'array',
+          label: 'Unterpunkte',
+          maxRows: 8,
+          labels: { singular: 'Unterpunkt', plural: 'Unterpunkte' },
+          admin: {
+            description: 'Erscheinen als Aufklappmenü unter diesem Navigationspunkt.',
+          },
+          fields: [linkField()],
+        },
+      ],
     },
     {
       name: 'cta',

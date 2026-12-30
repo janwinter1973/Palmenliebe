@@ -3,23 +3,29 @@ import { getPayload } from 'payload'
 import React from 'react'
 
 import config from '@/payload.config'
+import type { NavItem } from './HeaderNav'
 import { HeaderNav } from './HeaderNav'
-import type { LinkData } from './Link'
 
-const fallbackNavItems: LinkData[] = [
-  { label: 'Palmen', href: '/palmen' },
-  { label: 'Exotische Pflanzen', href: '/exotische-pflanzen' },
-  { label: 'Pflege & Überwinterung', href: '/pflege-ueberwinterung' },
-  { label: 'Ratgeber', href: '/ratgeber' },
-  { label: 'Lexikon', href: '/lexikon' },
+const fallbackNavItems: NavItem[] = [
+  { link: { label: 'Palmen', href: '/palmen' } },
+  { link: { label: 'Exotische Pflanzen', href: '/exotische-pflanzen' } },
+  {
+    link: { label: 'Pflege & Überwinterung', href: '/pflege-ueberwinterung' },
+    subItems: [{ label: 'Klimazonen & Winterschutz', href: '/klimazonen' }],
+  },
+  { link: { label: 'Ratgeber', href: '/ratgeber' } },
+  { link: { label: 'Lexikon', href: '/lexikon' } },
 ]
 
 export async function Header() {
   const payload = await getPayload({ config: await config })
   const header = await payload.findGlobal({ slug: 'header', locale: 'de' })
 
-  const navItems = header.navItems?.length
-    ? header.navItems.map((item) => item.link)
+  const navItems: NavItem[] = header.navItems?.length
+    ? header.navItems.map((item) => ({
+        link: item.link,
+        subItems: item.subItems?.map((subItem) => subItem.link),
+      }))
     : fallbackNavItems
 
   const cta = header.cta?.[0]?.link

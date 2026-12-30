@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import Image from 'next/image'
 
+import { RichTextContent } from '@/components/RichTextContent'
 import { mediaSrc } from '@/utilities/mediaSrc'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -70,7 +70,7 @@ export default async function Page({ params }: Args) {
 
       {page.content ? (
         <div className="prose-palm mt-10">
-          <RichText data={page.content} />
+          <RichTextContent data={page.content} />
         </div>
       ) : null}
     </article>
