@@ -32,13 +32,15 @@ Danach:
 
 ## MCP
 
-Das Payload-MCP-Plugin stellt den Endpunkt `/api/mcp` bereit. Die Cursor-Konfiguration liegt in `.cursor/mcp.json` und zeigt im Dev-Betrieb auf:
+Das Payload-MCP-Plugin stellt den Endpunkt `/api/mcp` bereit. Jeder Zugriff braucht einen API-Key als Bearer-Token:
 
-```
-http://127.0.0.1:3000/api/mcp?overrideAccess=true
-```
+1. `npm run dev` starten und im Admin-Panel einloggen.
+2. Unter **MCP → API Keys** einen Key anlegen und die gewünschten Capabilities freischalten.
+3. Den generierten Key in `.cursor/mcp.json` anstelle von `MCP-USER-API-KEY` eintragen.
 
-`overrideAccess=true` umgeht die Zugriffskontrolle und gehört nur in die lokale Entwicklung. Für Remote-Zugriff den Parameter entfernen und stattdessen einen Payload-Auth-Header senden.
+Welche Collections überhaupt per MCP erreichbar sind, wird in `src/payload.config.ts` unter `mcpPlugin({ collections: ... })` festgelegt – aktuell `media`. Eine Collection muss sowohl dort als auch im API-Key freigeschaltet sein.
+
+`.cursor/mcp.json` steht in `.gitignore`, damit der Key nicht im Repository landet.
 
 ## Deployment auf Vercel
 

@@ -49,6 +49,7 @@ export default buildConfig({
     mcpPlugin({
       collections: {
         media: {
+          description: 'Bilder und Dateien der Palmenliebe-Website.',
           enabled: {
             create: true,
             delete: false,
