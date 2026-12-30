@@ -51,11 +51,7 @@ export function HeaderNav({ cta, navItems }: { cta?: LinkData; navItems: LinkDat
             strokeWidth="2"
             viewBox="0 0 24 24"
           >
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            )}
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
       </div>

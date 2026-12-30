@@ -1,4 +1,8 @@
-import type { Field, RelationshipFieldSingleValidation, TextFieldSingleValidation } from 'payload'
+import type {
+  Field,
+  RelationshipFieldSingleValidation,
+  TextFieldSingleValidation,
+} from 'payload'
 
 const validateReference: RelationshipFieldSingleValidation = (value, { siblingData }) => {
   const type = (siblingData as { type?: string })?.type

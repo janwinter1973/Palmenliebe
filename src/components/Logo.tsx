@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react'
 
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -31,21 +31,19 @@ export function LogoMark({ className }: { className?: string }) {
         strokeWidth="2.2"
       />
     </svg>
-  );
+  )
 }
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 ${className ?? ""}`}>
+    <span className={`flex items-center gap-2.5 ${className ?? ''}`}>
       <LogoMark className="h-10 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
-        <span className="text-palm-900 text-xl font-semibold tracking-tight">
-          Palmenliebe
-        </span>
+        <span className="text-palm-900 text-xl font-semibold tracking-tight">Palmenliebe</span>
         <span className="text-palm-600 text-[0.65rem] font-medium tracking-[0.2em] uppercase">
           Mediterran gärtnern
         </span>
       </span>
     </span>
-  );
+  )
 }

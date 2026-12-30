@@ -25,7 +25,7 @@ export async function Header() {
   const cta = header.cta?.[0]?.link
 
   return (
-    <header className="border-palm-100 bg-palm-50/90 sticky top-0 z-50 isolate border-b backdrop-blur">
+    <header className="border-palm-100 bg-palm-50/90 sticky top-0 isolate z-50 border-b backdrop-blur">
       {/* Bildband: strahlt von links (transparent) nach rechts (voll sichtbar) durch */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-y-0 right-0 w-full [mask-image:linear-gradient(to_right,transparent_0%,transparent_18%,rgba(0,0,0,0.55)_48%,rgba(0,0,0,0.9)_75%,black_100%)] sm:w-[82%] lg:w-[62%]">
@@ -39,7 +39,7 @@ export async function Header() {
           />
         </div>
 
-        <div className="absolute inset-y-0 right-0 hidden w-[26%] mix-blend-multiply opacity-70 [mask-image:linear-gradient(to_right,transparent,black_70%)] lg:block">
+        <div className="absolute inset-y-0 right-0 hidden w-[26%] [mask-image:linear-gradient(to_right,transparent,black_70%)] opacity-70 mix-blend-multiply lg:block">
           <Image
             alt=""
             className="object-cover object-center"

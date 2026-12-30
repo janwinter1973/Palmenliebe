@@ -35,8 +35,9 @@ const pages = [
 
 const payload = await getPayload({ config: await config })
 
-const navItems: { link: { label: string; newTab: boolean; reference: string; type: 'internal' } }[] =
-  []
+const navItems: {
+  link: { label: string; newTab: boolean; reference: string; type: 'internal' }
+}[] = []
 
 for (const page of pages) {
   const existing = await payload.find({

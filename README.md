@@ -24,11 +24,11 @@ Danach:
 
 `.env` wird mit einem generierten `PAYLOAD_SECRET` angelegt. Siehe `.env.example`:
 
-| Variable | Bedeutung |
-| --- | --- |
-| `DATABASE_URL` | MongoDB-Connection-String |
-| `PAYLOAD_SECRET` | Secret für Payload-Tokens |
-| `NEXT_PUBLIC_SERVER_URL` | Öffentliche URL der App |
+| Variable                 | Bedeutung                 |
+| ------------------------ | ------------------------- |
+| `DATABASE_URL`           | MongoDB-Connection-String |
+| `PAYLOAD_SECRET`         | Secret für Payload-Tokens |
+| `NEXT_PUBLIC_SERVER_URL` | Öffentliche URL der App   |
 
 ## MCP
 
@@ -46,6 +46,6 @@ Welche Collections überhaupt per MCP erreichbar sind, wird in `src/payload.conf
 
 1. Repository auf GitHub pushen und in Vercel importieren (Framework: Next.js).
 2. Environment-Variablen setzen: `DATABASE_URL` (Atlas-String), `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`.
-3. In Atlas unter *Network Access* `0.0.0.0/0` freigeben, da Vercel-Functions keine festen IPs haben.
+3. In Atlas unter _Network Access_ `0.0.0.0/0` freigeben, da Vercel-Functions keine festen IPs haben.
 
 Hinweis zu Uploads: Das Dateisystem auf Vercel ist nicht beschreibbar. Für die `media`-Collection im Produktivbetrieb einen Storage-Adapter ergänzen, z. B. `@payloadcms/storage-vercel-blob` oder `@payloadcms/storage-s3`.
