@@ -276,19 +276,14 @@ const toLink = (label: string, id: number | string) => ({
   link: { label, newTab: false, reference: String(id), type: 'internal' as const },
 })
 
-/** Bild einmalig in die Media-Collection laden; vorhandene Datei wird wiederverwendet. */
-async function upsertMedia({
-  alt,
-  filePath,
-  filename,
-}: {
-  alt: string
-  filePath: string
-  filename: string
-}) {
+/**
+ * Bild einmalig in die Media-Collection laden. Gesucht wird ueber den Alt-Text, weil
+ * Payload den Dateinamen bei Namenskonflikten um einen Zaehler ergaenzt.
+ */
+async function upsertMedia({ alt, filePath }: { alt: string; filePath: string }) {
   const existing = await payload.find({
     collection: 'media',
-    where: { filename: { equals: filename } },
+    where: { alt: { equals: alt } },
     limit: 1,
   })
 
@@ -334,7 +329,6 @@ await payload.updateGlobal({
 const heroImage = await upsertMedia({
   alt: 'Bananenstauden mit großen Blättern vor tiefblauem Himmel',
   filePath: path.resolve(dirname, '../../seed-assets/hero-bananen.jpg'),
-  filename: 'hero-bananen.jpg',
 })
 
 await payload.updateGlobal({
