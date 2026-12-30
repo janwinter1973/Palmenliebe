@@ -15,11 +15,24 @@ import { Footer } from './globals/Footer'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const isDev = process.env.NODE_ENV !== 'production'
+
 const serverURL =
   process.env.NEXT_PUBLIC_SERVER_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : 'http://localhost:3000')
+
+/**
+ * In der Entwicklung wechselt der Port haeufig. Steht der Dev-Server nicht auf dem
+ * Port aus serverURL, verwirft Payload die Session als fremde Herkunft.
+ */
+const devOrigins = [3000, 3001, 3002, 3003].flatMap((port) => [
+  `http://localhost:${port}`,
+  `http://127.0.0.1:${port}`,
+])
+
+const origins = isDev ? [...new Set([serverURL, ...devOrigins])] : [serverURL]
 
 export default buildConfig({
   serverURL,
@@ -31,8 +44,8 @@ export default buildConfig({
   },
   collections: [Users, Media, Pages],
   globals: [Header, Footer],
-  cors: [serverURL],
-  csrf: [serverURL],
+  cors: origins,
+  csrf: origins,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

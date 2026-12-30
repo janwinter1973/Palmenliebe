@@ -13,12 +13,12 @@ export async function Footer() {
   const { contact } = footer
 
   return (
-    <footer className="bg-palm-900 mt-20 text-white/70">
+    <footer className="border-palm-100 text-palm-700 mt-20 border-t bg-stone-50">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
         <div>
           <div className="flex items-center gap-2.5">
-            <LogoMark className="h-9 w-9 shrink-0" variant="light" />
-            <span className="text-lg font-semibold text-white">Palmenliebe</span>
+            <LogoMark className="h-9 w-9 shrink-0" />
+            <span className="text-palm-900 text-lg font-semibold">Palmenliebe</span>
           </div>
           {footer.tagline ? (
             <p className="mt-3 max-w-xs text-sm leading-relaxed">{footer.tagline}</p>
@@ -26,17 +26,20 @@ export async function Footer() {
         </div>
 
         <div className="text-sm">
-          <h2 className="font-semibold text-white">Kontakt</h2>
+          <h2 className="text-palm-900 font-semibold">Kontakt</h2>
           {contact?.email ? (
             <p className="mt-2">
-              <a className="hover:text-white" href={`mailto:${contact.email}`}>
+              <a className="hover:text-palm-900" href={`mailto:${contact.email}`}>
                 {contact.email}
               </a>
             </p>
           ) : null}
           {contact?.phone ? (
             <p className="mt-1">
-              <a className="hover:text-white" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
+              <a
+                className="hover:text-palm-900"
+                href={`tel:${contact.phone.replace(/\s/g, '')}`}
+              >
                 {contact.phone}
               </a>
             </p>
@@ -46,7 +49,7 @@ export async function Footer() {
               {footer.socialLinks.map((social, index) => (
                 <li key={index}>
                   <a
-                    className="hover:text-white"
+                    className="hover:text-palm-900"
                     href={social.url}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -61,15 +64,15 @@ export async function Footer() {
 
         {footer.legalLinks?.length ? (
           <nav aria-label="Rechtliches" className="flex flex-col items-start gap-2 text-sm">
-            <h2 className="font-semibold text-white">Rechtliches</h2>
+            <h2 className="text-palm-900 font-semibold">Rechtliches</h2>
             {footer.legalLinks.map((item, index) => (
-              <CmsLink className="hover:text-white" key={index} link={item.link} />
+              <CmsLink className="hover:text-palm-900" key={index} link={item.link} />
             ))}
           </nav>
         ) : null}
       </div>
 
-      <p className="border-t border-white/10 py-5 text-center text-xs">© {year} Palmenliebe</p>
+      <p className="border-palm-100 border-t py-5 text-center text-xs">© {year} Palmenliebe</p>
     </footer>
   )
 }
