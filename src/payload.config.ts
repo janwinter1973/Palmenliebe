@@ -34,7 +34,17 @@ const devOrigins = [3000, 3001, 3002, 3003].flatMap((port) => [
   `http://127.0.0.1:${port}`,
 ])
 
-const origins = isDev ? [...new Set([serverURL, ...devOrigins])] : [serverURL]
+/**
+ * Auf Vercel hat jede Preview-Bereitstellung eine eigene Domain. Fehlt sie in der
+ * Liste, lehnt Payload Schreibzugriffe aus dem Admin als fremde Herkunft ab.
+ */
+const vercelOrigins = [process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.VERCEL_URL]
+  .filter(Boolean)
+  .map((host) => `https://${host}`)
+
+const origins = isDev
+  ? [...new Set([serverURL, ...devOrigins])]
+  : [...new Set([serverURL, ...vercelOrigins])]
 
 /**
  * Auf Vercel ist das Dateisystem schreibgeschuetzt, Uploads muessen deshalb in den
